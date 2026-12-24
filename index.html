@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nia's Bloom &amp; Sum: Flower Math Garden | Nia and the Number Garden</title>
+<meta name="description" content="Grow a magical garden with Nia! Solve number puzzles and every right answer makes a flower bloom. A math game from Nia and the Number Garden by Bright Minds Explorers.">
+<meta name="theme-color" content="#7d3ad8">
+<meta property="og:title" content="Nia's Bloom & Sum: Flower Math Garden">
+<meta property="og:description" content="Grow flowers. Solve math. Play with Nia from Nia and the Number Garden.">
+<meta property="og:image" content="assets/title.jpg">
+<link rel="icon" href="assets/nia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#6c093c;--ink:#3a1446;--purple:#7d3ad8;--pink:#ff6fa8;--sun:#ffd23f;--leaf:#38b24a;--cream:#fff8ea;--soil:#7a4a2a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+body{background:linear-gradient(#5db8ff 0%,#a8deff 45%,#c9f0c0 62%,#7fcf6a 100%) fixed;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 88% 10%,rgba(255,246,180,.95),rgba(255,230,120,.0) 28%),radial-gradient(ellipse at 50% 110%,rgba(255,255,255,.35),transparent 60%);z-index:-1}
+.ff{font-family:Fredoka,Nunito,sans-serif}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.wrap{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+.card{background:var(--cream);border:5px solid var(--plum);border-radius:28px;box-shadow:0 8px 0 rgba(58,20,70,.4),0 18px 40px rgba(0,0,0,.18);padding:18px}
+h1,h2,h3{font-family:Fredoka;color:var(--plum);margin:.1em 0 .3em;line-height:1.05}
+h2{font-size:clamp(24px,5vw,34px)}
+p{font-weight:700;margin:.3em 0 .7em}
+.big{font:700 20px Fredoka;padding:14px 12px;border-radius:18px;color:#fff;background:linear-gradient(#b46cff,#7d3ad8);box-shadow:0 6px 0 #55219e;transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #55219e}
+.big.pk{background:linear-gradient(#ff8ec0,#f0508f);box-shadow:0 6px 0 #b02763}
+.big.gr{background:linear-gradient(#4fd162,#24a03a);box-shadow:0 6px 0 #16712a}
+.big.bl{background:linear-gradient(#4fb2ff,#1e7fe0);box-shadow:0 6px 0 #0f5aa8}
+.big.or{background:linear-gradient(#ffb347,#f07c1e);box-shadow:0 6px 0 #a84e0a}
+.big small{display:block;font:800 12px Nunito;opacity:.95}
+.tog{background:#fff;border:3px solid var(--plum);border-radius:14px;padding:6px 12px;font-weight:900}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+/* title */
+#title .art{width:min(420px,80vw);aspect-ratio:1;border-radius:24px;border:4px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.25);display:block;margin:0 auto 12px;object-fit:cover}
+.ages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.age{background:#fff;border:3px solid #e6d3f5;border-radius:16px;padding:8px 4px;font-weight:900;font-size:14px}
+.age b{display:block;font:700 18px Fredoka;color:var(--purple)}
+.age.on{border-color:var(--purple);background:#f3e8ff;box-shadow:0 4px 0 #c9a8f0}
+.beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.bed{background:#fff;border:3px solid var(--plum);border-radius:18px;padding:10px 8px;text-align:center;box-shadow:0 4px 0 rgba(58,20,70,.3);font-weight:800;font-size:13px}
+.bed i{display:block;font-style:normal;font-size:30px}
+.bed b{display:block;font:700 17px Fredoka;color:var(--plum)}
+.bed.mix{grid-column:1/-1;background:linear-gradient(#fff3c4,#ffe28a)}
+.foot{font-size:12px;font-weight:700;opacity:.8;text-align:center;margin-top:10px}.foot a{color:var(--plum)}
+/* game */
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ib{width:46px;height:46px;border-radius:14px;background:var(--cream);border:3px solid var(--plum);box-shadow:0 4px 0 rgba(58,20,70,.35);font-size:20px;display:grid;place-items:center;flex:none}
+.plots{flex:1;display:flex;gap:4px;background:rgba(122,74,42,.85);border:3px solid #fff;border-radius:14px;padding:5px;height:46px}
+.plots span{flex:1;border-radius:8px;background:rgba(0,0,0,.18);display:grid;place-items:center;font-size:20px;line-height:1}
+.plots span.now{outline:3px solid var(--sun)}
+.seeds{background:var(--cream);border:3px solid var(--plum);border-radius:14px;padding:0 10px;height:46px;display:flex;align-items:center;font-weight:900;flex:none}
+.nia{display:flex;align-items:flex-end;gap:8px;margin:0 0 10px}
+.nia img{width:78px;height:78px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);flex:none;transition:transform .3s}
+.nia img.cheer{animation:jump .7s}
+.nia img.nope{animation:shake .5s}
+@keyframes jump{0%,100%{transform:none}35%{transform:translateY(-18px) rotate(-6deg)}70%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bubble{background:#fff;border:3px solid var(--plum);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:800;font-size:clamp(15px,3.6vw,18px);flex:1;min-height:52px;display:flex;align-items:center}
+.board{position:relative;background:var(--cream);border:5px solid var(--plum);border-radius:28px;box-shadow:0 8px 0 rgba(58,20,70,.4);padding:14px 14px 16px;text-align:center}
+.tag{display:inline-block;background:var(--purple);color:#fff;font:700 14px Fredoka;letter-spacing:.5px;border-radius:999px;padding:4px 14px;margin-bottom:6px}
+.q{font:700 clamp(36px,9vw,64px)/1.1 Fredoka;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:.25em;flex-wrap:wrap;margin:6px 0}
+.slot{min-width:1.6em;height:1.35em;border:5px dashed var(--pink);border-radius:20px;display:inline-grid;place-items:center;color:var(--pink);background:#fff0f6;padding:0 .15em;transition:.2s}
+.slot.hot{background:#ffe0ee;transform:scale(1.08)}
+.slot.ok{border-style:solid;border-color:var(--leaf);background:#e3fbe6;color:#1d7a2c}
+.soil{position:relative;margin:8px auto 4px;background:radial-gradient(ellipse at 50% 0,#9b6338,#6e3f21);border-radius:22px;border:4px solid #5a321a;min-height:110px;padding:10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px;box-shadow:inset 0 6px 14px rgba(0,0,0,.35)}
+.soil.grid{display:grid;justify-content:center}
+.fl{width:var(--s,42px);height:calc(var(--s,42px)*1.35);display:inline-block;animation:pop .45s backwards}
+@keyframes pop{0%{transform:scale(0) translateY(20px)}70%{transform:scale(1.15)}100%{transform:none}}
+.mini{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:7.5em;margin:0 auto}
+.mini svg{width:.42em;height:.42em}
+.term{display:inline-flex;flex-direction:column;align-items:center}
+.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;touch-action:none}
+.ch{position:relative;width:clamp(78px,20vw,108px);aspect-ratio:1;border-radius:50%;background:none;padding:0;touch-action:none}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 0 rgba(58,20,70,.28));transition:transform .15s}
+.ch span{position:relative;font:700 clamp(26px,6.5vw,38px) Fredoka;color:var(--ink)}
+.ch:hover svg{transform:rotate(12deg) scale(1.05)}
+.ch.pick svg{transform:scale(1.12) rotate(20deg)}
+.ch.pick::after{content:"✓";position:absolute;top:-4px;right:-4px;background:var(--leaf);color:#fff;border-radius:50%;width:28px;height:28px;font:900 18px/28px Nunito}
+.ch.wrong{animation:shake .45s;opacity:.4}
+.ch.drag{position:fixed;z-index:60;pointer-events:none;margin:0}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.tl{background:#fff;border:3px solid var(--plum);border-radius:14px;padding:8px 14px;font-weight:900;box-shadow:0 4px 0 rgba(58,20,70,.3)}
+.hint{margin-top:10px;background:#eef8ff;border:3px dashed #4fb2ff;border-radius:16px;padding:8px;font-weight:800}
+.nl{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin-top:6px}
+.nl i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#fff;border:2px solid #9cc9f0;display:grid;place-items:center;font-size:13px}
+.nl i.a{background:#ffd23f;border-color:#e0a800}.nl i.b{background:#ff8ec0;border-color:#e05090}
+.bee{position:absolute;font-size:30px;animation:fly 9s linear infinite;pointer-events:none}
+@keyframes fly{0%{left:-10%;top:10%}25%{top:2%}50%{left:50%;top:14%}75%{top:4%}100%{left:105%;top:12%}}
+/* garden */
+.gard{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:2px;background:radial-gradient(ellipse at 50% 0,#9b6338,#6e3f21);border:4px solid #5a321a;border-radius:20px;padding:10px;min-height:120px}
+.gard svg{width:100%;height:auto}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.bdg{background:#fff;border:3px solid #e6d3f5;border-radius:16px;padding:8px;text-align:center;font-size:12px;font-weight:800;opacity:.5;filter:grayscale(1)}
+.bdg i{display:block;font-size:32px;font-style:normal}.bdg b{display:block;font:700 15px Fredoka;color:var(--plum)}
+.bdg.on{opacity:1;filter:none;border-color:var(--sun);background:#fffbe6}
+.bmeLink{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#fff3c4;border:3px solid var(--plum);border-radius:16px;padding:6px 10px;font-weight:800;color:var(--plum);text-decoration:none}.bmeLink img{width:34px;height:34px;border-radius:50%;background:#fff}
+.stars{font-size:46px;color:#f2a900;letter-spacing:6px;text-shadow:0 3px 0 #b97a00}
+.modal{position:fixed;inset:0;background:rgba(40,10,60,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40;backdrop-filter:blur(3px)}
+.modal .card{max-width:520px;width:100%;text-align:center;animation:pop .4s}
+.stats{display:flex;gap:14px;justify-content:center;font-weight:900;flex-wrap:wrap;margin:6px 0 10px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+
+<!-- TITLE -->
+<section id="title">
+ <div class="card" style="text-align:center">
+  <img class="art" src="assets/title.jpg" alt="Nia's Bloom & Sum: Flower Math Garden">
+  <p>Grow a magical garden with Nia! Every right answer makes a flower bloom. Pick your grade, K–5:</p>
+  <div class="ages" id="ages">
+   <button class="age" data-l="0"><b>🌱 K</b>Kindergarten</button>
+   <button class="age" data-l="1"><b>🌿 1st</b>Grade 1</button>
+   <button class="age" data-l="2"><b>🌷 2nd</b>Grade 2</button>
+   <button class="age" data-l="3"><b>🌻 3rd</b>Grade 3</button>
+   <button class="age" data-l="4"><b>🌸 4th</b>Grade 4</button>
+   <button class="age" data-l="5"><b>👑 5th</b>Grade 5</button>
+  </div>
+  <div class="beds" id="beds"></div>
+  <div class="row" style="margin-top:4px"><button class="big pk" id="gGarden" style="min-width:200px">🌼 My Garden &amp; Badges</button></div>
+  <a class="bmeLink" href="https://brightmindsexplorers.online/home" target="_blank" rel="noopener"><img src="assets/bme-logo.png" alt=""><span>More learning on <b>Bright Minds Explorers</b> →</span></a>
+  <div class="row" style="margin-top:12px"><button class="tog" id="tSound">🔊 Sound on</button><button class="tog" id="tMusic">🎵 Music on</button><button class="tog" id="tVoice">🗣️ Nia's voice on</button></div>
+  <div class="foot">From <b>Nia and the Number Garden</b> · <a href="https://brightmindsexplorers.online/home" target="_blank" rel="noopener">Bright Minds Explorers</a> · <a href="https://mrimagemakers.github.io/NiaNumberGardenAR/" target="_blank" rel="noopener">AR Book</a> · <a href="https://mrimagemakers.github.io/AddiesNumberSlice/" target="_blank" rel="noopener">Addie's Tool Slice</a> · <a href="https://mrimagemakers.github.io/NiaNumberGardenAR/hub/" target="_blank" rel="noopener">Learning Hub</a></div>
+ </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="hidden">
+ <div class="bar"><button class="ib" id="home" aria-label="Home">⌂</button><div class="plots" id="plots"></div><div class="seeds" id="seeds">🌰 0</div></div>
+ <div class="nia"><img id="niaImg" src="assets/nia.png" alt="Nia"><div class="bubble" id="bubble">Hi friend!</div></div>
+ <div class="board" id="board">
+  <div class="bee">🐝</div>
+  <div class="tag" id="tag">Missing Number</div>
+  <div id="qArea"></div>
+  <div class="choices" id="choices"></div>
+  <div class="tools"><button class="tl" id="hintBtn">💧 Water for a hint</button><button class="tl" id="readBtn">🔈 Read it</button></div>
+  <div id="hintArea"></div>
+ </div>
+</section>
+
+<!-- GARDEN -->
+<section id="garden" class="hidden">
+ <div class="card">
+  <div class="row" style="justify-content:space-between;align-items:center"><button class="ib" data-home>⌂</button><h2 style="margin:0">Nia's Garden</h2><span class="seeds" id="gSeeds">🌰 0</span></div>
+  <div class="stats" id="gStats"></div>
+  <div class="gard" id="gard"></div>
+  <h3 style="margin-top:14px">Badges</h3>
+  <div class="badges" id="badges"></div>
+ </div>
+</section>
+</div>
+
+<div class="modal hidden" id="endModal"><div class="card">
+ <img src="assets/nia.png" alt="" style="width:100px;height:100px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)">
+ <h2 id="eTitle">Your garden is blooming!</h2><div class="stars" id="eStars"></div><p id="eMsg"></p><div class="stats" id="eStats"></div><div id="eBadges"></div>
+ <div class="row"><button class="big gr" id="eAgain">↻ Play again</button><button class="big pk" id="eGarden">🌼 My Garden</button><button class="big bl" id="eHome">⌂ Menu</button></div>
+ <a class="bmeLink" href="https://brightmindsexplorers.online/home" target="_blank" rel="noopener"><img src="assets/bme-logo.png" alt=""><span>Keep learning on Bright Minds Explorers →</span></a>
+</div></div>
+
+<div class="modal hidden" id="badgeModal"><div class="card"><div style="font-size:70px" id="bIcon">🏅</div><h2 id="bName">New badge!</h2><p id="bDesc"></p><button class="big" id="bOk">Yay!</button></div></div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='nia_bloom_v2';
+let S={level:2,sound:true,music:true,voice:true,seeds:0,flowers:[],solved:0,streakBest:0,byType:{},badges:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- flowers ----------
+const COLS=[['#ff6fa8','#ffd23f'],['#b46cff','#ffe28a'],['#ff8a3d','#fff3a0'],['#4fb2ff','#ffffff'],['#ff4d6d','#ffd23f'],['#ffd23f','#ff8a3d'],['#ffffff','#ffd23f'],['#f772c8','#fff']];
+function flower(ci=0,petals=6,stem=true,size){ const [p,c]=COLS[ci%COLS.length]; let s=`<svg viewBox="0 0 100 135" class="fl" ${size?`style="--s:${size}px"`:''}>`;
+ if(stem)s+=`<path d="M50 60 Q46 100 50 132" stroke="#2c8a3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M49 104 Q30 92 22 100 Q34 112 49 108Z" fill="#38b24a"/><path d="M51 92 Q70 80 78 88 Q66 100 51 96Z" fill="#4fc75c"/>`;
+ for(let i=0;i<petals;i++){const a=i*360/petals; s+=`<ellipse cx="50" cy="32" rx="15" ry="25" fill="${p}" stroke="rgba(0,0,0,.12)" stroke-width="2" transform="rotate(${a} 50 50) translate(0 -2)"/>`}
+ s+=`<circle cx="50" cy="50" r="15" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><circle cx="45" cy="45" r="4" fill="rgba(255,255,255,.7)"/></svg>`; return s; }
+function head(ci){ const [p,c]=COLS[ci%COLS.length]; let s=`<svg viewBox="0 0 100 100">`; for(let i=0;i<8;i++)s+=`<ellipse cx="50" cy="22" rx="17" ry="24" fill="${p}" stroke="rgba(58,20,70,.25)" stroke-width="2.5" transform="rotate(${i*45} 50 50)"/>`; s+=`<circle cx="50" cy="50" r="27" fill="${c}" stroke="rgba(58,20,70,.25)" stroke-width="2.5"/></svg>`; return s; }
+const dot=ci=>{const [p,c]=COLS[ci%COLS.length]; return `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="${p}"/><circle cx="10" cy="10" r="4" fill="${c}"/></svg>`};
+
+// ---------- audio ----------
+let AC=null,M=null;
+function audio(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)(); M=AC.createGain(); M.gain.value=.45; M.connect(AC.destination);}catch(e){}} if(AC&&AC.state==='suspended')AC.resume(); }
+function tone(f,d=.2,type='sine',v=.25,w=0){ if(!S.sound||!AC)return; const t=AC.currentTime+w,o=AC.createOscillator(),g=AC.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(M); o.start(t); o.stop(t+d+.05); }
+const sfx={ ok(){[659,880,1175].forEach((f,i)=>tone(f,.25,'triangle',.22,i*.08))}, no(){tone(220,.25,'sine',.2); tone(196,.3,'sine',.18,.12)}, pop(){tone(880,.08,'sine',.15)}, bloom(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'sine',.16,i*.07))}, badge(){[784,988,1175,1568,1175,1568].forEach((f,i)=>tone(f,.25,'triangle',.2,i*.1))}, water(){ if(!S.sound||!AC)return; for(let i=0;i<6;i++)tone(1400+Math.random()*900,.06,'sine',.06,i*.05)} };
+let musT=0, ms=0, musicTimer=null;
+function musicLoop(){ if(!AC||!S.music||!S.sound||$('game').classList.contains('hidden'))return; const ch=[[262,330,392],[220,262,330],[175,220,262],[196,247,294]][(ms>>3)%4]; const n=ch[[0,1,2,1,0,2,1,2][ms%8]]*2; tone(n,.5,'sine',.045); if(ms%8===0)tone(ch[0]/2,1.6,'triangle',.05); ms++; }
+setInterval(musicLoop,360);
+let voices=[]; const lv=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}}; if('speechSynthesis' in window){lv(); speechSynthesis.onvoiceschanged=lv;}
+function speak(t){ if(!S.voice||!('speechSynthesis' in window))return; try{speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/[🌸🌼✨💛🌷🌻🐝💧🌱🌿⭐]/gu,'').replace(/−/g,' minus ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/\?/g,' what ').replace(/</g,' is less than ').replace(/>/g,' is greater than ')); u.rate=1; u.pitch=1.45; const v=voices.find(v=>/en-US/i.test(v.lang)&&/female|samantha|zira|google us|aria|jenny/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang)); if(v)u.voice=v; speechSynthesis.speak(u);}catch(e){} }
+function nia(t,mood,say=true,spoken){ $('bubble').textContent=t; const im=$('niaImg'); im.classList.remove('cheer','nope'); void im.offsetWidth; if(mood)im.classList.add(mood); if(say)speak(spoken||t); }
+
+// ---------- fx canvas ----------
+const fx=$('fx'), fc=fx.getContext('2d'); let parts=[];
+function fxResize(){ const d=Math.min(2,devicePixelRatio||1); fx.width=innerWidth*d; fx.height=innerHeight*d; fc.setTransform(d,0,0,d,0,0); } addEventListener('resize',fxResize); fxResize();
+function petals(x,y,n=40,cols=['#ff6fa8','#ffd23f','#b46cff','#4fb2ff','#ff8a3d','#fff']){ for(let i=0;i<n;i++){const a=Math.random()*6.28,s=120+Math.random()*380; parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-200,r:4+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*10,c:pick(cols),l:1}); } }
+let lastT=performance.now();
+(function loop(t){ requestAnimationFrame(loop); const dt=Math.min(.05,(t-lastT)/1000); lastT=t; fc.clearRect(0,0,innerWidth,innerHeight); for(const p of parts){ p.vy+=520*dt; p.vx*=.98; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt; p.l-=dt*.55; fc.globalAlpha=Math.max(0,p.l); fc.fillStyle=p.c; fc.save(); fc.translate(p.x,p.y); fc.rotate(p.rot); fc.beginPath(); fc.ellipse(0,0,p.r,p.r*.55,0,0,7); fc.fill(); fc.restore(); } fc.globalAlpha=1; parts=parts.filter(p=>p.l>0&&p.y<innerHeight+40); })(lastT);
+
+// ---------- beds / puzzles ----------
+const BEDS=[
+ {id:'missing',icon:'🌷',name:'Missing Number',desc:'Find the flower that completes the sum'},
+ {id:'count',icon:'🐝',name:'Count the Blooms',desc:'How many flowers grew?'},
+ {id:'pattern',icon:'🌀',name:'Petal Patterns',desc:'What comes next?'},
+ {id:'compare',icon:'⚖️',name:'Compare Beds',desc:'Bigger, smaller or equal? (fractions in 4–5)'},
+ {id:'bouquet',icon:'💐',name:'Make a Bouquet',desc:'Pick 2 flowers that make the number'},
+ {id:'array',icon:'🌻',name:'Flower Rows',desc:'Rows × columns (Grades 2–5)'}
+];
+function bedsFor(L){ return BEDS.filter(b=>!(b.id==='array'&&L<2)); }
+function near(v,n,min=0){ const s=new Set([v]); let k=0; while(s.size<n&&k<200){ const d=pick(v>200?[-100,-10,-1,1,10,100,-20,20,2]:[-3,-2,-1,1,2,3,4,-4,5,10,-10].slice(0,v>15?11:8)); const x=v+d; if(x>=min)s.add(x); k++; } let x=v+1; while(s.size<n){if(!s.has(x)&&x>=min)s.add(x);x++} return shuffle([...s]); }
+function mk(type,L){ // L = grade: 0 K, 1..5
+ if(type==='missing'){
+  const ops=[['+'],['+','−'],['+','−'],['+','−','×'],['+','−','×','÷'],['×','÷','+','−']][L]; const op=pick(ops); let a,b,c;
+  const mx=[10,20,100,1000,1000,10000][L];
+  if(op==='+'){ c=ri(L?Math.max(6,mx/10|0):3,mx); a=ri(1,c-1); b=c-a; }
+  else if(op==='−'){ a=ri(Math.max(5,mx/10|0),mx); b=ri(1,a-1); c=a-b; }
+  else if(op==='×'){ if(L===5&&Math.random()<.6){a=ri(11,49);b=ri(2,9);} else {a=ri(2,L>=4?12:10); b=ri(2,L>=4?12:10);} c=a*b; }
+  else { const q=ri(2,L===5?25:12), d=ri(2,L===5?12:10); a=q*d; b=d; c=q; }
+  const hide=L===0?pick([1,2]):ri(0,2); const ans=[a,b,c][hide];
+  return {type,ans,parts:[a,op,b,'=',c],hide,pics:L===0&&c<=10&&op==='+',choices:near(ans,4),
+   say:`${hide===0?'What':a} ${op} ${hide===1?'what':b} equals ${hide===2?'what':c}?`,
+   hint:()=>numberLine(a,b,op,c,hide)};
+ }
+ if(type==='count'){
+  let n,groups=null; if(L===0)n=ri(3,10); else if(L===1){n=ri(8,20);} else {const lim=[0,0,5,6,8,10][L]; const g=ri(2,Math.min(6,lim)),m=ri(2,lim); groups=[g,m]; n=g*m;}
+  return {type,ans:n,n,groups,choices:near(n,4,1),say:groups?`There are ${groups[0]} bunches of ${groups[1]} flowers. How many in all?`:'How many flowers are in the garden bed?',hint:()=>groups?`Count by ${groups[1]}s: ${Array.from({length:groups[0]},(_,i)=>(i+1)*groups[1]).join(', ')}…`:'Touch each flower as you count. Groups of 5 help!'};
+ }
+ if(type==='pattern'){
+  let st,step,seq;
+  const lin=(steps,lo,hi)=>{ step=pick(steps); st=step<0?ri(Math.abs(step)*4+lo,Math.abs(step)*4+hi):ri(lo,hi); seq=[0,1,2,3].map(i=>st+i*step); };
+  if(L===0)lin([1,1,2],1,6);
+  else if(L===1)lin([2,5,10,-1,-2],0,10);
+  else if(L===2)lin([3,4,5,10,-5,-10,100],1,30);
+  else if(L===3){ if(Math.random()<.35){st=ri(1,4); seq=[st,st*2,st*4,st*8]; step='×2';} else lin([6,7,8,9,-4,-6,25],1,40); }
+  else if(L===4){ if(Math.random()<.45){const m=pick([2,3]); st=ri(1,3); seq=[st,st*m,st*m*m,st*m*m*m]; step='×'+m;} else lin([11,12,15,-7,-9,50],5,60); }
+  else { const r=Math.random(); if(r<.3){st=ri(1,4); seq=[1,2,3,4].map(i=>(st+i-1)**2); step='sq';} else if(r<.6){const m=pick([2,3,4]); st=ri(1,4); seq=[st,st*m,st*m*m,st*m*m*m]; step='×'+m;} else lin([13,19,25,-12,-15,125],10,100); }
+  const ans=seq[3]; return {type,ans,seq,choices:near(ans,4),say:`${seq.slice(0,3).join(', ')}, what comes next?`,hint:()=>step==='sq'?'These are square numbers: 1×1, 2×2, 3×3…':String(step).startsWith('×')?`Each number is multiplied by ${String(step).slice(1)}!`:`Look at the jump: each flower is ${step>0?'+':'−'}${Math.abs(step)}.`};
+ }
+ if(type==='compare'){
+  let A,B,av,bv;
+  if(L===0){ av=ri(1,10); bv=Math.random()<.2?av:ri(1,10); A=String(av); B=String(bv); }
+  else if(L<=2){ const mx=L===1?99:999; av=ri(10,mx); bv=Math.random()<.2?av:av+pick(L===1?[-20,-9,-1,1,9,20]:[-100,-90,-10,-1,1,10,90,100]); bv=Math.max(0,bv); A=String(av); B=String(bv); }
+  else if(L===3){ const x=ri(2,9),y=ri(2,9); av=x*y; let p,q; if(Math.random()<.3){p=y;q=x;} else {p=ri(2,9);q=ri(2,9);} bv=p*q; A=`${x}×${y}`; B=`${p}×${q}`; }
+  else { // fractions
+   let n1,d1,n2,d2; if(L===4){ d1=d2=pick([3,4,5,6,8,10]); n1=ri(1,d1-1); n2=Math.random()<.2?n1:ri(1,d1-1); if(Math.random()<.4){ n1=n2=1; d1=pick([2,3,4,5,6,8]); d2=pick([2,3,4,5,6,8]); } }
+   else { d1=pick([2,3,4,5,6,8,10,12]); d2=pick([2,3,4,5,6,8,10,12]); n1=ri(1,d1-1); n2=ri(1,d2-1); if(Math.random()<.2){const k=pick([2,3]); n2=n1*k; d2=d1*k;} }
+   av=n1/d1; bv=n2/d2; A=`${n1}/${d1}`; B=`${n2}/${d2}`;
+  }
+  const ans=Math.abs(av-bv)<1e-9?'=':av>bv?'>':'<'; const fr=A.includes('/');
+  return {type,ans,A,B,av,bv,choices:['<','=','>'],pics:L===0,say:`Which sign goes between ${A.replace('/',' over ')} and ${B.replace('/',' over ')}?`,hint:()=>fr?`Think of pizza slices! ${A} and ${B}: with the same bottom number, compare the tops. With 1 on top, a bigger bottom number means a smaller slice.`:`${A} is ${av}, and ${B} is ${bv}. The alligator mouth eats the bigger number!`};
+ }
+ if(type==='bouquet'){
+  const T=[ri(5,10),ri(10,20),ri(20,100),ri(50,200),ri(100,1000),ri(500,5000)][L]; const a=ri(1,T-1), b=T-a; const set=[a,b]; let g=0; while(set.length<6&&g<500){ g++; const x=ri(1,T-1); if(set.includes(x))continue; if(set.slice(2).some(y=>y+x===T))continue; if(set.length<4&&(x+a===T||x+b===T))continue; set.push(x); } while(set.length<6)set.push(T+set.length);
+  return {type,ans:T,T,nums:shuffle(set),say:`Pick two flowers that add up to ${T}.`,hint:()=>`Try ${a}. What goes with it to make ${T}? ${T} − ${a} = ?`};
+ }
+ if(type==='array'){ const m=[5,5,5,9,12,12][L]; const r=ri(2,m), c=ri(2,m); return {type,ans:r*c,r,c,choices:near(r*c,4,1),say:`${r} rows of ${c} flowers. How many flowers in all?`,hint:()=>`${r} × ${c}: count by ${c}s ${Array.from({length:r},(_,i)=>(i+1)*c).join(', ')}`}; }
+}
+function numberLine(a,b,op,c,hide){
+ if(op==='×')return `${a} × ${b} means ${a} groups of ${b}: ${Array.from({length:a},(_,i)=>(i+1)*b).join(', ')}`;
+ const mx=Math.max(a,c); if(mx>20)return op==='+'?`Start at ${a} and count up ${b}. Or think: ${c} − ${hide===1?a:b} = ?`:`Start at ${a} and count back ${b}. Or think: ${c} + ${b} = ?`;
+ let s=`<div>${op==='+'?'Start at the yellow number, hop up to the pink one!':'Start at the yellow number, hop back!'}</div><div class="nl">`;
+ for(let i=0;i<=mx;i++){ let cl=''; if(op==='+'){ if(hide!==0&&i===a)cl='a'; if(hide!==2&&i===c)cl='b'; } else { if(hide!==0&&i===a)cl='a'; if(hide!==2&&i===c)cl='b'; } s+=`<i class="${cl}">${i}</i>`; }
+ return s+'</div>';
+}
+
+// ---------- game ----------
+let R=null; // round
+const ROUND=10;
+function startRound(bed){
+ audio(); R={bed,i:0,first:0,score:0,streak:0,maxStreak:0,seeds:0,tries:0,grown:[],newB:[]};
+ show('game'); renderPlots(); next();
+ nia(pick(["Let's grow a garden together! 🌸","Ready, set, bloom! 🌼","Hi friend! Let's solve and grow! 💛"]),'cheer',false);
+}
+function renderPlots(){ const p=$('plots'); p.innerHTML=''; for(let i=0;i<ROUND;i++){ const s=document.createElement('span'); if(R.grown[i]!=null)s.innerHTML=flower(R.grown[i],6,true,20).replace('class="fl"','class="fl" style="--s:20px;animation:none"'); if(i===R.i&&R.i<ROUND)s.className='now'; p.append(s);} $('seeds').textContent='🌰 '+(S.seeds+R.seeds); }
+let Q=null, locked=false, picks=[];
+function next(){
+ if(R.i>=ROUND)return endRound();
+ const types=R.bed==='mix'?bedsFor(S.level).map(b=>b.id):[R.bed];
+ Q=mk(pick(types),S.level); R.tries=0; locked=false; picks=[];
+ $('tag').textContent=BEDS.find(b=>b.id===Q.type).icon+' '+BEDS.find(b=>b.id===Q.type).name;
+ $('hintArea').innerHTML=''; renderQ(); renderPlots();
+ setTimeout(()=>nia(questionText(),null,true,Q.say),250);
+}
+function questionText(){ switch(Q.type){case 'missing':return 'What number completes the garden sum?';case 'count':return Q.groups?`${Q.groups[0]} bunches of ${Q.groups[1]}. How many flowers in all?`:'How many flowers are in the bed?';case 'pattern':return 'Which number comes next in the pattern?';case 'compare':return 'Drag the right sign: < , = or > ?';case 'bouquet':return `Pick TWO flowers that add up to ${Q.T}!`;case 'array':return `${Q.r} rows of ${Q.c}. How many flowers?`;} }
+function term(v,ci,pics){ return pics&&typeof v==='number'&&v<=10?`<span class="term">${v}<span class="mini">${Array.from({length:v},()=>dot(ci)).join('')}</span></span>`:`<span>${v}</span>`; }
+function renderQ(){
+ const qa=$('qArea'); let h='';
+ if(Q.type==='missing'){ h='<div class="q">'; const vals=[Q.parts[0],Q.parts[2],Q.parts[4]]; vals.forEach((v,k)=>{ if(k===1)h+=`<span>${Q.parts[1]}</span>`; if(k===2)h+='<span>=</span>'; h+=k===Q.hide?'<span class="slot" id="slot">?</span>':term(v,k*2,Q.pics); }); h+='</div>'; }
+ if(Q.type==='count'){ const sz=Q.n>14?30:Q.n>9?36:46; h=`<div class="soil">`; if(Q.groups){ for(let g=0;g<Q.groups[0];g++){ h+=`<div style="display:flex;gap:0;margin:0 8px;padding:4px;border:3px dashed rgba(255,255,255,.4);border-radius:16px">`; for(let m=0;m<Q.groups[1];m++)h+=flower(g,6,true,26).replace('class="fl"',`class="fl" style="--s:26px;animation-delay:${(g*Q.groups[1]+m)*25}ms"`); h+='</div>'; } } else for(let i=0;i<Q.n;i++)h+=flower(i%5===0?Math.floor(i/5):Math.floor(i/5),6,true,sz).replace('class="fl"',`class="fl" style="--s:${sz}px;animation-delay:${i*45}ms;${i%5===4?'margin-right:14px':''}"`); h+=`</div><div class="q" style="font-size:clamp(30px,7vw,48px)">= <span class="slot" id="slot">?</span></div>`; }
+ if(Q.type==='pattern'){ h='<div class="q">'+Q.seq.slice(0,3).map((v,i)=>`<span style="position:relative;display:inline-grid;place-items:center;width:1.7em;height:1.7em">${head(i+1).replace('<svg','<svg style="position:absolute;inset:0;width:100%;height:100%"')}<span style="position:relative;font-size:.6em">${v}</span></span>`).join('<span style="font-size:.5em">→</span>')+'<span style="font-size:.5em">→</span><span class="slot" id="slot">?</span></div>'; }
+ if(Q.type==='compare'){ h=`<div class="q">${term(Q.av===undefined?Q.A:(Q.pics?Q.av:Q.A),0,Q.pics)}<span class="slot" id="slot">?</span>${term(Q.pics?Q.bv:Q.B,1,Q.pics)}</div>`; }
+ if(Q.type==='bouquet'){ h=`<div class="q"><span class="slot" id="slotA" style="min-width:1.3em">?</span><span>+</span><span class="slot" id="slotB" style="min-width:1.3em">?</span><span>=</span><span>${Q.T}</span></div>`; }
+ if(Q.type==='array'){ const sz=Math.max(20,Math.min(40,260/Math.max(Q.r,Q.c))); h=`<div class="soil grid" style="grid-template-columns:repeat(${Q.c},${sz}px);gap:2px">`; for(let i=0;i<Q.r*Q.c;i++)h+=flower(Math.floor(i/Q.c),6,true,sz).replace('class="fl"',`class="fl" style="--s:${sz}px;animation-delay:${i*12}ms"`); h+=`</div><div class="q" style="font-size:clamp(30px,7vw,48px)">${Q.r} × ${Q.c} = <span class="slot" id="slot">?</span></div>`; }
+ qa.innerHTML=h;
+ const ch=$('choices'); ch.innerHTML='';
+ const list=Q.type==='bouquet'?Q.nums:Q.choices;
+ list.forEach((v,k)=>{ const b=document.createElement('button'); b.className='ch'; const ln=String(v).length; b.innerHTML=head(k+(Q.type==='compare'?3:0))+`<span style="${ln>=4?'font-size:clamp(18px,4.4vw,26px)':ln===3?'font-size:clamp(22px,5.4vw,32px)':''}">${v}</span>`; b.dataset.v=v; b.dataset.k=k; attachDrag(b); ch.append(b); });
+}
+function attachDrag(b){
+ let sx,sy,clone=null,moved=false;
+ b.addEventListener('pointerdown',e=>{ if(locked||b.classList.contains('wrong'))return; audio(); sx=e.clientX; sy=e.clientY; moved=false; b.setPointerCapture(e.pointerId); });
+ b.addEventListener('pointermove',e=>{ if(sx==null)return; const d=Math.hypot(e.clientX-sx,e.clientY-sy); if(!moved&&d>12){ moved=true; clone=b.cloneNode(true); clone.classList.add('drag'); const r=b.getBoundingClientRect(); clone.style.width=r.width+'px'; clone.style.height=r.height+'px'; document.body.append(clone); b.style.opacity=.3; }
+  if(clone){ clone.style.left=(e.clientX-clone.offsetWidth/2)+'px'; clone.style.top=(e.clientY-clone.offsetHeight/2)+'px'; const s=targetSlot(); if(s){const r=s.getBoundingClientRect(); s.classList.toggle('hot',e.clientX>r.left-30&&e.clientX<r.right+30&&e.clientY>r.top-30&&e.clientY<r.bottom+30);} } });
+ const up=e=>{ if(sx==null)return; sx=null; b.style.opacity=''; const s=targetSlot();
+  if(clone){ clone.remove(); clone=null; const hot=s&&s.classList.contains('hot'); if(s)s.classList.remove('hot'); if(hot)choose(b); }
+  else if(!moved)choose(b); };
+ b.addEventListener('pointerup',up); b.addEventListener('pointercancel',()=>{sx=null; if(clone){clone.remove();clone=null} b.style.opacity='';});
+}
+function targetSlot(){ if(Q.type==='bouquet')return picks.length?$('slotB'):$('slotA'); return $('slot'); }
+function choose(b){
+ if(locked)return; sfx.pop();
+ if(Q.type==='bouquet'){
+  if(b.classList.contains('pick')){ b.classList.remove('pick'); picks=picks.filter(x=>x!==b); updBouquet(); return; }
+  b.classList.add('pick'); picks.push(b); updBouquet(); if(picks.length<2)return;
+  const s=(+picks[0].dataset.v)+(+picks[1].dataset.v);
+  if(s===Q.T)return correct();
+  R.tries++; sfx.no(); nia(`${picks[0].dataset.v} + ${picks[1].dataset.v} = ${s}. We need ${Q.T}. Try again!`,'nope'); const p=picks.slice(); picks=[]; setTimeout(()=>{p.forEach(x=>x.classList.remove('pick')); updBouquet();},700); if(R.tries>=2)showHint(); return;
+ }
+ const v=Q.type==='compare'?b.dataset.v:+b.dataset.v;
+ if(v===Q.ans){ $('slot').textContent=v; return correct(); }
+ R.tries++; b.classList.add('wrong'); sfx.no();
+ nia(pick(["Not quite. Count again! 🌱","Hmm, that's not it. You've got this!","Oops, try another flower! 💛"]),'nope');
+ if(R.tries>=2)showHint();
+}
+function updBouquet(){ $('slotA').textContent=picks[0]?picks[0].dataset.v:'?'; $('slotB').textContent=picks[1]?picks[1].dataset.v:'?'; }
+function showHint(){ if($('hintArea').innerHTML)return; sfx.water(); const h=Q.hint(); $('hintArea').innerHTML=`<div class="hint">💧 ${h}</div>`; nia('Here is a hint! 💧',null,true, h.replace(/<[^>]+>/g,' ').replace(/\d+(?=\s*\d)/g,m=>m).slice(0,160)); }
+function correct(){
+ locked=true; const first=R.tries===0; if(first)R.first++; R.streak=first?R.streak+1:0; R.maxStreak=Math.max(R.maxStreak,R.streak);
+ const seeds=first?(R.streak>=3?3:2):1; R.seeds+=seeds;
+ document.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));
+ const ci=R.streak>=3?5:ri(0,7); R.grown[R.i]=ci;
+ S.solved++; S.byType[Q.type]=(S.byType[Q.type]||0)+1; S.flowers.push(ci); if(S.flowers.length>400)S.flowers.shift(); S.streakBest=Math.max(S.streakBest,R.streak);
+ sfx.ok(); setTimeout(sfx.bloom,250);
+ const r=document.querySelector('.slot').getBoundingClientRect(); petals(r.left+r.width/2,r.top+r.height/2,first?50:28);
+ const praise=R.streak>=3?`Sunshine streak! ${R.streak} in a row! ☀️`:pick(["You did it! 🌸","Yes! Beautiful bloom! 🌼","Math magic! ✨","Great thinking, friend! 💛","Your garden is growing! 🌷"]);
+ nia(praise,'cheer'); checkBadges(); save();
+ R.i++; renderPlots();
+ setTimeout(next,1500);
+}
+function endRound(){
+ S.seeds+=R.seeds; save(); const stars=R.first>=9?3:R.first>=6?2:1;
+ $('eTitle').textContent=stars===3?'Perfect garden! 🌸':'Your garden is blooming!'; $('eStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
+ $('eMsg').textContent=pick(['Every flower you grew came from a smart answer!','Keep growing, keep counting!','Even the tiniest seed can grow into something great.']);
+ $('eStats').innerHTML=`<span>🌼 ${ROUND} flowers</span><span>🎯 ${R.first}/${ROUND} first try</span><span>🌰 +${R.seeds} seeds</span><span>☀️ Best streak ${R.maxStreak}</span>`;
+ $('eBadges').innerHTML=R.newB.length?`<p>New badges: ${R.newB.map(b=>b.icon+' '+b.name).join(', ')}</p>`:'';
+ $('endModal').classList.remove('hidden'); sfx.badge(); petals(innerWidth/2,innerHeight*.35,90); speak(stars===3?'Perfect garden! Amazing work!':'Your garden is blooming! Great job!');
+}
+// ---------- badges ----------
+const BADGES=[
+ {id:'sprout',icon:'🌱',name:'Sprout',desc:'Grow 5 flowers',t:()=>S.solved>=5},
+ {id:'bud',icon:'🌷',name:'Budding Gardener',desc:'Grow 25 flowers',t:()=>S.solved>=25},
+ {id:'blossom',icon:'🌸',name:'Blossom',desc:'Grow 60 flowers',t:()=>S.solved>=60},
+ {id:'count',icon:'🐝',name:'Counting Bee',desc:'Solve 10 counting puzzles',t:()=>(S.byType.count||0)>=10},
+ {id:'pattern',icon:'🌀',name:'Pattern Pro',desc:'Solve 10 patterns',t:()=>(S.byType.pattern||0)>=10},
+ {id:'bouquet',icon:'💐',name:'Bouquet Maker',desc:'Make 10 bouquets',t:()=>(S.byType.bouquet||0)>=10},
+ {id:'sun',icon:'☀️',name:'Sunshine Streak',desc:'5 right in a row on the first try',t:()=>S.streakBest>=5},
+ {id:'master',icon:'👑',name:'Master Gardener',desc:'Grow 150 flowers',t:()=>S.solved>=150}
+];
+let bq=[];
+function checkBadges(){ for(const b of BADGES){ if(!S.badges[b.id]&&b.t()){ S.badges[b.id]=Date.now(); R.newB.push(b); bq.push(b); } } if(bq.length&&$('badgeModal').classList.contains('hidden'))popBadge(); }
+function popBadge(){ const b=bq.shift(); if(!b)return; $('bIcon').textContent=b.icon; $('bName').textContent='New badge: '+b.name+'!'; $('bDesc').textContent=b.desc; setTimeout(()=>{ $('badgeModal').classList.remove('hidden'); sfx.badge(); },900); }
+$('bOk').onclick=()=>{ $('badgeModal').classList.add('hidden'); popBadge(); };
+// ---------- garden ----------
+function openGarden(){
+ show('garden'); $('gSeeds').textContent='🌰 '+S.seeds;
+ const g=$('gard'); g.innerHTML=S.flowers.length?S.flowers.slice(-240).map((c,i)=>flower(c,6,true).replace('class="fl"',`class="fl" style="width:100%;height:auto;animation-delay:${Math.min(i,60)*15}ms"`)).join(''):'<p style="color:#fff;grid-column:1/-1;text-align:center">Your garden is waiting. Solve puzzles to grow flowers! 🌱</p>';
+ $('gStats').innerHTML=`<span>🌼 ${S.solved} flowers grown</span><span>☀️ Best streak ${S.streakBest}</span><span>🏅 ${Object.keys(S.badges).length}/${BADGES.length} badges</span>`;
+ $('badges').innerHTML=BADGES.map(b=>`<div class="bdg ${S.badges[b.id]?'on':''}"><i>${b.icon}</i><b>${b.name}</b>${b.desc}</div>`).join('');
+}
+// ---------- nav ----------
+function show(id){ ['title','game','garden'].forEach(s=>$(s).classList.toggle('hidden',s!==id)); scrollTo(0,0); if(id!=='game'&&'speechSynthesis' in window)speechSynthesis.cancel(); }
+function renderTitle(){
+ document.querySelectorAll('.age').forEach(a=>a.classList.toggle('on',+a.dataset.l===S.level));
+ const b=$('beds'); b.innerHTML=`<button class="bed mix" data-b="mix"><i>🌈</i><b>Garden Mix</b>A little of everything · 10 flowers</button>`+bedsFor(S.level).map(x=>`<button class="bed" data-b="${x.id}"><i>${x.icon}</i><b>${x.name}</b>${x.desc}</button>`).join('');
+ b.querySelectorAll('.bed').forEach(x=>x.onclick=()=>startRound(x.dataset.b));
+}
+document.querySelectorAll('.age').forEach(a=>a.onclick=()=>{ audio(); S.level=+a.dataset.l; save(); renderTitle(); sfx.pop(); });
+$('gGarden').onclick=()=>{audio(); openGarden()};
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{show('title'); renderTitle()});
+$('home').onclick=()=>{ show('title'); renderTitle(); };
+$('hintBtn').onclick=()=>{ audio(); if(!locked)showHint(); };
+$('readBtn').onclick=()=>{ audio(); speak(Q.say); };
+$('eAgain').onclick=()=>{ $('endModal').classList.add('hidden'); startRound(R.bed); };
+$('eGarden').onclick=()=>{ $('endModal').classList.add('hidden'); openGarden(); };
+$('eHome').onclick=()=>{ $('endModal').classList.add('hidden'); show('title'); renderTitle(); };
+function syncT(){ $('tSound').textContent=S.sound?'🔊 Sound on':'🔇 Sound off'; $('tMusic').textContent=S.music?'🎵 Music on':'🎵 Music off'; $('tVoice').textContent=S.voice?"🗣️ Nia's voice on":"🤐 Nia's voice off"; }
+$('tSound').onclick=()=>{S.sound=!S.sound; save(); syncT(); audio()}; $('tMusic').onclick=()=>{S.music=!S.music; save(); syncT(); audio()}; $('tVoice').onclick=()=>{S.voice=!S.voice; save(); syncT(); if(!S.voice&&'speechSynthesis' in window)speechSynthesis.cancel()};
+syncT(); renderTitle();
+window.__nia={get Q(){return Q}, get R(){return R}, startRound, choose:v=>{const b=[...document.querySelectorAll('.ch')].find(x=>x.dataset.v==String(v)&&!x.classList.contains('pick')); if(b)choose(b)}, mk};
+})();
+</script>
+</body>
+</html>
